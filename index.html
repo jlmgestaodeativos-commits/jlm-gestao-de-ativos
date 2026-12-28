@@ -3,10 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JLM Gestao de Ativos</title>
+<title>JLM Gestão de Ativos — Operacional</title>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<h1>JLM Gestao de Ativos</h1>
-<p>Em construcao.</p>
+<div id="tela-senha" class="tela-senha" style="display: none;">
+  <div class="caixa-senha">
+    <h2>JLM Gestão de Ativos</h2>
+    <p class="muted">Digite a senha do sistema para abrir</p>
+    <input type="password" id="senha-entrada" placeholder="Senha" autocomplete="current-password">
+    <button class="primary" onclick="iniciarSistema()">Entrar</button>
+    <p class="erro-senha" id="senha-erro"></p>
+    <p class="muted" style="font-size: 0.75rem; margin-top: 0.75rem;">
+      Senha inicial: JLM-2026 — troque no arquivo armazenamento.js
+    </p>
+  </div>
+</div>
+
+<div class="barra-dados">
+  <button onclick="exportarBackup('sistema-operacional')">⬇ Exportar backup (OneDrive)</button>
+  <button onclick="document.getElementById('arquivo-backup').click()">⬆ Importar backup</button>
+  <input type="file" id="arquivo-backup" accept=".json,application/json" style="display: none" onchange="if (this.files[0]) importarBackup(this.files[0]); this.value='';">
+  <button onclick="renderizarTudo(); avisoSistema('Tela atualizada.', 'info');">↻ Atualizar</button>
+  <span id="aviso-sistema" class="aviso">Dados salvos automaticamente neste navegador.</span>
+</div>
+
+[PAGINA]
+<script src="armazenamento.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
